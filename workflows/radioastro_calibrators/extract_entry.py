@@ -10,11 +10,11 @@ import numpy as np
 
 try:
     from .field_match import position_problem
-    from .flux_weblog import find_flux_estimate, write_flux_estimate
+    from .flux_weblog import build_estimate, load_flux_models, write_flux_estimate
 except ImportError:  # Direct execution by CASA: ``casa -c extract_entry.py ...``
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from field_match import position_problem
-    from flux_weblog import find_flux_estimate, write_flux_estimate
+    from flux_weblog import build_estimate, load_flux_models, write_flux_estimate
 
 
 BAND_RANGES_HZ = {
@@ -78,10 +78,42 @@ def require_field_position(ms_path, field_ids, ra, dec, table_factory):
     return positions[0]
 
 
-def select_spw(ms_path, band_guess, table_factory, field_ids):
-    """Pick the widest SPW that has rows for the gain calibrator, preferring SPWs in ``band_guess``.
+def _has_unflagged_data(ms_path, table_factory, rows, chunk_rows=20000):
+    """True when any FLAG sample of the given main-table rows is unflagged (FLAG_ROW rows count as flagged).
 
-    Flags are ignored: they are kept in the split MS but do not affect the choice.
+    Reads FLAG in chunks of the selected rows and stops at the first unflagged sample, so a usable SPW
+    costs one chunk; only a fully flagged SPW is read completely.
+    """
+    table = table_factory()
+    table.open(str(ms_path))
+    try:
+        has_flag_row = "FLAG_ROW" in table.colnames()
+        selection = table.selectrows([int(row) for row in rows])
+        try:
+            for start in range(0, len(rows), chunk_rows):
+                count = min(chunk_rows, len(rows) - start)
+                flags = np.asarray(selection.getcol("FLAG", startrow=start, nrow=count), dtype=bool)
+                usable_rows = np.ones(flags.shape[-1], dtype=bool)
+                if has_flag_row:
+                    usable_rows = ~np.asarray(selection.getcol("FLAG_ROW", startrow=start, nrow=count), dtype=bool)
+                if np.any(~flags[..., usable_rows]):
+                    return True
+            return False
+        finally:
+            selection.close()
+    finally:
+        table.close()
+
+
+def select_spw(ms_path, band_guess, table_factory, field_ids, flux_models=None, field_name=None):
+    """Pick the SPW to extract for the gain calibrator.
+
+    Candidates are SPWs with rows for the field and at least MIN_BANDWIDTH_HZ. They are ranked by
+    (pipeline flux model covers the SPW, SPW in ``band_guess``, bandwidth) and the first one with any
+    unflagged sample for the field is chosen: the pipeline flags whole SPWs (RFI, failed calibration)
+    and applies no flux model to them, so such an SPW is unusable. ``flux_models`` is the
+    (models, fits) pair from load_flux_models; None ranks every SPW as uncovered. Flags are kept in the
+    split MS. The returned dict has ``selection``: every candidate considered, for provenance.
     """
     def read_spws(table):
         result = []
@@ -111,7 +143,8 @@ def select_spw(ms_path, band_guess, table_factory, field_ids):
         Path(ms_path) / "DATA_DESCRIPTION",
         lambda table: np.asarray(table.getcol("SPECTRAL_WINDOW_ID"), dtype=int),
     )
-    field_ddids = np.unique(data_desc_ids[np.isin(row_fields, field_ids)])
+    field_rows = np.isin(row_fields, field_ids)
+    field_ddids = np.unique(data_desc_ids[field_rows])
     field_spws = set(int(spw) for spw in dd_to_spw[field_ddids])
     band = str(band_guess or "").strip().upper()
     band_range = BAND_RANGES_HZ.get(band)
@@ -123,14 +156,33 @@ def select_spw(ms_path, band_guess, table_factory, field_ids):
     observed = [info for info in spws if info["spw"] in field_spws]
     if not observed:
         raise ValueError("No spectral window has rows for the gain calibrator")
-    matching = [info for info in observed if info["matches_band"]]
-    best = max(matching or observed, key=lambda info: info["bandwidth_hz"])
-    if best["bandwidth_hz"] < MIN_BANDWIDTH_HZ:
+    wide = [info for info in observed if info["bandwidth_hz"] >= MIN_BANDWIDTH_HZ]
+    if not wide:
+        best = max(observed, key=lambda info: info["bandwidth_hz"])
         raise ValueError(
             "SPW %s bandwidth %.3f MHz is below %.3f MHz"
             % (best["spw"], best["bandwidth_hz"] / 1e6, MIN_BANDWIDTH_HZ / 1e6)
         )
-    return best
+    for info in wide:
+        info["flux_status"] = None
+        if flux_models is not None:
+            info["flux_status"] = build_estimate(
+                flux_models[0], flux_models[1], field_name, selected_spw=info["spw"],
+                spw_center_ghz=info["f_center_hz"] / 1e9,
+            )["status"]
+    ranked = sorted(wide, key=lambda info: (info["flux_status"] == "available", info["matches_band"],
+                                            info["bandwidth_hz"], -info["spw"]), reverse=True)
+    selection = []
+    for info in ranked:
+        ddids = [dd for dd in field_ddids if int(dd_to_spw[dd]) == info["spw"]]
+        rows = np.flatnonzero(field_rows & np.isin(data_desc_ids, ddids))
+        info["has_unflagged_data"] = _has_unflagged_data(ms_path, table_factory, rows)
+        selection.append({key: info[key] for key in
+                          ("spw", "f_center_hz", "bandwidth_hz", "matches_band", "flux_status", "has_unflagged_data")})
+        if info["has_unflagged_data"]:
+            return dict(info, selection=selection)
+    raise ValueError("Every spectral window of the gain calibrator is fully flagged: %s"
+                     % ", ".join(str(info["spw"]) for info in ranked))
 
 
 def extract_entry(entry, download_root, output_root, table_factory, split_task, listobs_task):
@@ -144,7 +196,9 @@ def extract_entry(entry, download_root, output_root, table_factory, split_task, 
     require_corrected_data(source_ms, table_factory)
     field_ids = require_field(source_ms, field, table_factory)
     field_ra, field_dec = require_field_position(source_ms, field_ids, entry.get("ra"), entry.get("dec"), table_factory)
-    spw = select_spw(source_ms, entry.get("band_guess"), table_factory, field_ids)
+    flux_models = load_flux_models(download_root, field)
+    spw = select_spw(source_ms, entry.get("band_guess"), table_factory, field_ids,
+                     flux_models=flux_models, field_name=field)
 
     output_dir = Path(output_root) / entry_id
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -164,8 +218,8 @@ def extract_entry(entry, download_root, output_root, table_factory, split_task, 
     listobs_path = output_dir / "listobs.txt"
     listobs_task(vis=str(output_ms), listfile=str(listobs_path), overwrite=True)
 
-    flux = find_flux_estimate(download_root, field, selected_spw=spw["spw"],
-                              spw_center_ghz=spw["f_center_hz"] / 1e9, band=entry.get("band_guess"))
+    flux = build_estimate(flux_models[0], flux_models[1], field, selected_spw=spw["spw"],
+                          spw_center_ghz=spw["f_center_hz"] / 1e9, band=entry.get("band_guess"))
     flux_path = output_dir / "flux_estimate.json"
     write_flux_estimate(flux, flux_path)
     metadata = {
@@ -182,6 +236,7 @@ def extract_entry(entry, download_root, output_root, table_factory, split_task, 
         "spw_center_ghz": spw["f_center_hz"] / 1e9,
         "spw_bandwidth_mhz": spw["bandwidth_hz"] / 1e6,
         "spw_matches_band": spw["matches_band"],
+        "spw_selection": spw["selection"],
         "listobs": str(listobs_path),
         "flux_estimate": str(flux_path),
     }

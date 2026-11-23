@@ -140,9 +140,14 @@ def test_recheck_keeps_schema2_result_after_logs_are_removed(tmp_path):
 class FakeTable:
     # FIELD_ID of each main-table row (DATA_DESC_ID 0, 1, 1); FIELD 0 is the gain calibrator.
     row_fields = (0, 0, 0)
+    # Whether every FLAG sample of each main-table row is flagged.
+    row_flagged = (False, False, False)
 
     def open(self, path):
         self.path = Path(path)
+
+    def selectrows(self, rows):
+        return FakeSelection([self.row_flagged[row] for row in rows])
 
     def close(self):
         pass
@@ -172,6 +177,19 @@ class FakeTable:
         raise AssertionError((self.path, name))
 
 
+class FakeSelection:
+    def __init__(self, flagged):
+        self.flagged = flagged
+
+    def getcol(self, name, startrow=0, nrow=-1):
+        assert name == "FLAG"
+        rows = self.flagged[startrow:startrow + nrow]
+        return np.broadcast_to(np.array(rows, dtype=bool), (4, 2, len(rows)))
+
+    def close(self):
+        pass
+
+
 def _source_ms(tmp_path):
     download = tmp_path / "downloads"
     source_ms = download / "pipeline" / "source.ms"
@@ -180,7 +198,7 @@ def _source_ms(tmp_path):
     return download
 
 
-def test_select_spw_ignores_flags_and_skips_spws_without_gain_calibrator_rows(tmp_path):
+def test_select_spw_skips_spws_without_gain_calibrator_rows(tmp_path):
     from workflows.radioastro_calibrators.extract_entry import select_spw
 
     class GainCalOnlyInSpw0(FakeTable):
@@ -188,7 +206,43 @@ def test_select_spw_ignores_flags_and_skips_spws_without_gain_calibrator_rows(tm
 
     ms = _source_ms(tmp_path) / "pipeline" / "source.ms"
     assert select_spw(ms, "C", GainCalOnlyInSpw0, [0])["spw"] == 0
-    assert select_spw(ms, "C", FakeTable, [0])["spw"] == 1
+    chosen = select_spw(ms, "C", FakeTable, [0])
+    assert chosen["spw"] == 1
+    assert [item["spw"] for item in chosen["selection"]] == [1]
+
+
+def test_select_spw_skips_fully_flagged_spws(tmp_path):
+    from workflows.radioastro_calibrators.extract_entry import select_spw
+
+    class WideSpwFlagged(FakeTable):
+        row_flagged = (False, True, True)  # SPW 1 (rows 1, 2) flagged by the pipeline
+
+    class AllFlagged(FakeTable):
+        row_flagged = (True, True, True)
+
+    class OneRowLeft(FakeTable):
+        row_flagged = (False, True, False)
+
+    ms = _source_ms(tmp_path) / "pipeline" / "source.ms"
+    chosen = select_spw(ms, "C", WideSpwFlagged, [0])
+    assert chosen["spw"] == 0
+    assert [(item["spw"], item["has_unflagged_data"]) for item in chosen["selection"]] == [(1, False), (0, True)]
+    assert select_spw(ms, "C", OneRowLeft, [0])["spw"] == 1
+    with pytest.raises(ValueError, match="fully flagged"):
+        select_spw(ms, "C", AllFlagged, [0])
+
+
+def test_select_spw_prefers_spw_covered_by_pipeline_flux_model(tmp_path):
+    from workflows.radioastro_calibrators.extract_entry import select_spw
+
+    ms = _source_ms(tmp_path) / "pipeline" / "source.ms"
+    line = SETJY.replace("J0239-0234", "J0012-3954")
+    covers_spw0 = parse_flux_text(line.format(spw="0", flux=0.4), "J0012-3954")
+    chosen = select_spw(ms, "C", FakeTable, [0], flux_models=covers_spw0, field_name="J0012-3954")
+    assert chosen["spw"] == 0 and chosen["flux_status"] == "available"
+    # A model for every SPW (no spw argument) leaves the band/bandwidth ranking unchanged.
+    whole = parse_flux_text(line.replace("spw='{spw}', ", "").format(flux=0.4), "J0012-3954")
+    assert select_spw(ms, "C", FakeTable, [0], flux_models=whole, field_name="J0012-3954")["spw"] == 1
 
 
 def test_extract_entry_selects_field_spw_and_updates_metadata(tmp_path):

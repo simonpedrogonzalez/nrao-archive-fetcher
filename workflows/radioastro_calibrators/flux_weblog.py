@@ -238,8 +238,8 @@ def parse_flux_text(text, gain_calibrator_name, source_file=""):
     return models, fits
 
 
-def find_flux_estimate(download_root, gain_calibrator_name, *, selected_spw=None, spw_center_ghz=None, band=None):
-    """Schema-2 estimate for one extracted SPW from every retained pipeline log under download_root."""
+def load_flux_models(download_root, gain_calibrator_name):
+    """(models, fits) parsed from every retained pipeline log under download_root."""
     models, fits = [], []
     for path in _candidate_files(download_root):
         try:
@@ -249,6 +249,12 @@ def find_flux_estimate(download_root, gain_calibrator_name, *, selected_spw=None
         found, fit = parse_flux_text(text, gain_calibrator_name, source_file=path)
         models += found
         fits += fit
+    return models, fits
+
+
+def find_flux_estimate(download_root, gain_calibrator_name, *, selected_spw=None, spw_center_ghz=None, band=None):
+    """Schema-2 estimate for one extracted SPW from every retained pipeline log under download_root."""
+    models, fits = load_flux_models(download_root, gain_calibrator_name)
     return build_estimate(models, fits, gain_calibrator_name, selected_spw=selected_spw,
                           spw_center_ghz=spw_center_ghz, band=band)
 
