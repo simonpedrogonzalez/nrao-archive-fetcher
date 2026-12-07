@@ -6,7 +6,7 @@
     "source_path": "/Users/u1528314/Documents/radioastro-ml/collect/small_subset/small_selection.csv",
     "completed_calibrator_ids": [],
     "transient_failures": {},
-    "note": "small_selection.csv MSs rejected by the old 0.5 unflagged-fraction rule. Same entries (and links) as in small_remaining."
+    "note": "small_selection.csv MSs rejected by the old 0.5 unflagged-fraction rule. Same entries as in small_remaining, to be requested again (old links expired)."
   },
   "entries": [
     {
@@ -24,8 +24,8 @@
         "C",
         "D"
       ],
-      "request_status": "request_ready",
-      "download_command": "wget -r -l 10 --reject \"index.html*\" -np -nH --cut-dirs=3 https://dl-dsoc.nrao.edu/simonpedrogonzalez/295689142/63b09bec14053e123b57dada56d3876e/",
+      "request_status": "",
+      "download_command": "",
       "download_root": null,
       "extracted_ms": null,
       "selected_spw": null,
@@ -36,8 +36,7 @@
       "provenance": {
         "historical_status": "error",
         "historical_error": "[SPW] SPW 6 rejected: unflagged fraction too low (0.247 < 0.5)"
-      },
-      "request_finished_at": "2026-11-12T03:17:20Z"
+      }
     },
     {
       "entry_id": "1051+213_18B-316.sb37532172.eb37535740_000.58806.759674016204",
@@ -54,8 +53,8 @@
         "C",
         "D"
       ],
-      "request_status": "request_ready",
-      "download_command": "wget -r -l 10 --reject \"index.html*\" -np -nH --cut-dirs=3 https://dl-dsoc.nrao.edu/simonpedrogonzalez/295693163/2d24044c923c7299bdeeab872f1adacc/",
+      "request_status": "",
+      "download_command": "",
       "download_root": null,
       "extracted_ms": null,
       "selected_spw": null,
@@ -66,8 +65,7 @@
       "provenance": {
         "historical_status": "error",
         "historical_error": "[SPW] SPW 11 rejected: unflagged fraction too low (0.454 < 0.5)"
-      },
-      "request_finished_at": "2026-11-12T03:17:20Z"
+      }
     },
     {
       "entry_id": "1407+284_18B-316.sb37532172.eb37535740.58806.7596740625",
@@ -84,8 +82,8 @@
         "C",
         "D"
       ],
-      "request_status": "request_ready",
-      "download_command": "wget -r -l 10 --reject \"index.html*\" -np -nH --cut-dirs=3 https://dl-dsoc.nrao.edu/simonpedrogonzalez/295705308/b068321a23184e995d20045c54b1cc5c/",
+      "request_status": "",
+      "download_command": "",
       "download_root": null,
       "extracted_ms": null,
       "selected_spw": null,
@@ -96,8 +94,7 @@
       "provenance": {
         "historical_status": "error",
         "historical_error": "[SPW] SPW 4 rejected: unflagged fraction too low (0.482 < 0.5)"
-      },
-      "request_finished_at": "2026-11-12T03:17:20Z"
+      }
     },
     {
       "entry_id": "1008+075_22A-099.sb42368485.eb42568846.59824.70339501157",
@@ -111,8 +108,8 @@
       "usable_configs": [
         "D"
       ],
-      "request_status": "request_ready",
-      "download_command": "wget -r -l 10 --reject \"index.html*\" -np -nH --cut-dirs=3 https://dl-dsoc.nrao.edu/simonpedrogonzalez/298491852/4faab2ab8f41cd2e5b0a3949cc7ab1ef/",
+      "request_status": "",
+      "download_command": "",
       "download_root": null,
       "extracted_ms": null,
       "selected_spw": null,
@@ -123,9 +120,7 @@
       "provenance": {
         "historical_status": "error",
         "historical_error": "[SPW] SPW 0 rejected: unflagged fraction too low (0.093 < 0.5)"
-      },
-      "request_finished_at": "2026-11-13T19:07:03Z",
-      "request_id": 298491852
+      }
     },
     {
       "entry_id": "1150-003_18A-074.sb35417086.eb35598661.58370.65209020833",
@@ -142,8 +137,8 @@
         "C",
         "D"
       ],
-      "request_status": "request_ready",
-      "download_command": "wget -r -l 10 --reject \"index.html*\" -np -nH --cut-dirs=3 https://dl-dsoc.nrao.edu/simonpedrogonzalez/298655594/6be4f9a1c2dd1f23066eb5743331a092/",
+      "request_status": "",
+      "download_command": "",
       "download_root": null,
       "extracted_ms": null,
       "selected_spw": null,
@@ -154,9 +149,7 @@
       "provenance": {
         "historical_status": "error",
         "historical_error": "[SPW] SPW 0 rejected: unflagged fraction too low (0.459 < 0.5)"
-      },
-      "request_finished_at": "2026-11-13T19:46:49Z",
-      "request_id": 298655594
+      }
     },
     {
       "entry_id": "2148+069_17A-004.sb33239406.eb33496856.57795.69639670139",
@@ -173,8 +166,8 @@
         "C",
         "D"
       ],
-      "request_status": "request_ready",
-      "download_command": "wget -r -l 10 --reject \"index.html*\" -np -nH --cut-dirs=3 https://dl-dsoc.nrao.edu/simonpedrogonzalez/298505779/c8598c266ccb83d4ebfea0cef28da3b7/",
+      "request_status": "",
+      "download_command": "",
       "download_root": null,
       "extracted_ms": null,
       "selected_spw": null,
@@ -185,10 +178,7 @@
       "provenance": {
         "historical_status": "error",
         "historical_error": "[SPW] SPW 5 rejected: unflagged fraction too low (0.465 < 0.5)"
-      },
-      "request_submitted_at": "Friday, November 13, 2026 at 10:57:24\u202fAM",
-      "request_id": 298505779,
-      "request_finished_at": "2026-11-13T20:03:34Z"
+      }
     },
     {
       "entry_id": "0108+015_17A-060.sb33364047.eb33638732.57843.627024050926",
@@ -202,8 +192,8 @@
       "usable_configs": [
         "D"
       ],
-      "request_status": "request_ready",
-      "download_command": "wget -r -l 10 --reject \"index.html*\" -np -nH --cut-dirs=3 https://dl-dsoc.nrao.edu/simonpedrogonzalez/298518271/2ff809e367875caab5a0c97b3bd9bf91/",
+      "request_status": "",
+      "download_command": "",
       "download_root": null,
       "extracted_ms": null,
       "selected_spw": null,
@@ -214,8 +204,7 @@
       "provenance": {
         "historical_status": "error",
         "historical_error": "[SPW] SPW 0 rejected: unflagged fraction too low (0.133 < 0.5)"
-      },
-      "request_finished_at": "2026-11-13T18:41:14Z"
+      }
     },
     {
       "entry_id": "1445+099_17A-004.sb33239358.eb33548001.57805.655359861106",
@@ -232,8 +221,8 @@
         "C",
         "D"
       ],
-      "request_status": "request_ready",
-      "download_command": "wget -r -l 10 --reject \"index.html*\" -np -nH --cut-dirs=3 https://dl-dsoc.nrao.edu/simonpedrogonzalez/298522440/6b614d1491a8645cbf003a849f1a69c4/",
+      "request_status": "",
+      "download_command": "",
       "download_root": null,
       "extracted_ms": null,
       "selected_spw": null,
@@ -244,8 +233,7 @@
       "provenance": {
         "historical_status": "error",
         "historical_error": "[SPW] SPW 5 rejected: unflagged fraction too low (0.342 < 0.5)"
-      },
-      "request_finished_at": "2026-11-13T18:41:14Z"
+      }
     },
     {
       "entry_id": "1227+365_23B-010.sb44612948.eb44735077.60241.5411727662",
@@ -262,8 +250,8 @@
         "C",
         "D"
       ],
-      "request_status": "request_ready",
-      "download_command": "wget -r -l 10 --reject \"index.html*\" -np -nH --cut-dirs=3 https://dl-dsoc.nrao.edu/simonpedrogonzalez/298526298/0d0fc539e8307056ed402401be47e997/",
+      "request_status": "",
+      "download_command": "",
       "download_root": null,
       "extracted_ms": null,
       "selected_spw": null,
@@ -274,10 +262,7 @@
       "provenance": {
         "historical_status": "error",
         "historical_error": "[SPW] SPW 12 rejected: unflagged fraction too low (0.436 < 0.5)"
-      },
-      "request_submitted_at": "Friday, November 13, 2026 at 11:21:03\u202fAM",
-      "request_id": 298526298,
-      "request_finished_at": "2026-11-13T20:19:15Z"
+      }
     },
     {
       "entry_id": "1056+701_21B-358.sb40926235.eb40941793.59520.526829814815",
@@ -294,8 +279,8 @@
         "C",
         "D"
       ],
-      "request_status": "request_ready",
-      "download_command": "wget -r -l 10 --reject \"index.html*\" -np -nH --cut-dirs=3 https://dl-dsoc.nrao.edu/simonpedrogonzalez/298535135/bcaae040cc4df48a6cc9e3cd3a14b369/",
+      "request_status": "",
+      "download_command": "",
       "download_root": null,
       "extracted_ms": null,
       "selected_spw": null,
@@ -306,8 +291,7 @@
       "provenance": {
         "historical_status": "error",
         "historical_error": "[SPW] SPW 13 rejected: unflagged fraction too low (0.310 < 0.5)"
-      },
-      "request_finished_at": "2026-11-13T18:41:14Z"
+      }
     },
     {
       "entry_id": "1006+349_24A-164.sb45219943.eb45278280.60363.50562447916",
@@ -322,8 +306,8 @@
         "C",
         "D"
       ],
-      "request_status": "request_ready",
-      "download_command": "wget -r -l 10 --reject \"index.html*\" -np -nH --cut-dirs=3 https://dl-dsoc.nrao.edu/simonpedrogonzalez/298664843/bf957b05f22fde7467887c7b37c860f7/",
+      "request_status": "",
+      "download_command": "",
       "download_root": null,
       "extracted_ms": null,
       "selected_spw": null,
@@ -334,10 +318,7 @@
       "provenance": {
         "historical_status": "error",
         "historical_error": "[SPW] SPW 9 rejected: unflagged fraction too low (0.459 < 0.5)"
-      },
-      "request_submitted_at": "Friday, November 13, 2026 at 12:25:06\u202fPM",
-      "request_id": 298664843,
-      "request_finished_at": "2026-11-13T20:03:34Z"
+      }
     },
     {
       "entry_id": "2139+143_17A-167.sb33475643.eb33560335.57809.78770505787",
@@ -354,8 +335,8 @@
         "C",
         "D"
       ],
-      "request_status": "request_ready",
-      "download_command": "wget -r -l 10 --reject \"index.html*\" -np -nH --cut-dirs=3 https://dl-dsoc.nrao.edu/simonpedrogonzalez/298672728/779b6feb8a0d70fc50252d59c8e5959b/",
+      "request_status": "",
+      "download_command": "",
       "download_root": null,
       "extracted_ms": null,
       "selected_spw": null,
@@ -366,10 +347,7 @@
       "provenance": {
         "historical_status": "error",
         "historical_error": "[SPW] SPW 10 rejected: unflagged fraction too low (0.434 < 0.5)"
-      },
-      "request_submitted_at": "Friday, November 13, 2026 at 12:46:30\u202fPM",
-      "request_id": 298672728,
-      "request_finished_at": "2026-11-13T20:12:50Z"
+      }
     },
     {
       "entry_id": "2236+284_22A-141.sb41176971.eb41822011.59725.43640582176",
@@ -386,8 +364,8 @@
         "C",
         "D"
       ],
-      "request_status": "request_ready",
-      "download_command": "wget -r -l 10 --reject \"index.html*\" -np -nH --cut-dirs=3 https://dl-dsoc.nrao.edu/simonpedrogonzalez/298676875/ba09b8d620dbe6ac9a77caa827fbd2fb/",
+      "request_status": "",
+      "download_command": "",
       "download_root": null,
       "extracted_ms": null,
       "selected_spw": null,
@@ -398,9 +376,7 @@
       "provenance": {
         "historical_status": "error",
         "historical_error": "[SPW] SPW 4 rejected: unflagged fraction too low (0.480 < 0.5)"
-      },
-      "request_finished_at": "2026-11-13T20:03:34Z",
-      "request_id": 298676875
+      }
     },
     {
       "entry_id": "2254+247_22B-240.sb42872582.eb43022624.59909.1994543287",
@@ -417,8 +393,8 @@
         "C",
         "D"
       ],
-      "request_status": "request_ready",
-      "download_command": "wget -r -l 10 --reject \"index.html*\" -np -nH --cut-dirs=3 https://dl-dsoc.nrao.edu/simonpedrogonzalez/298680359/a5dc4b0ca8688323b0eb0c1d62ed0dae/",
+      "request_status": "",
+      "download_command": "",
       "download_root": null,
       "extracted_ms": null,
       "selected_spw": null,
@@ -429,9 +405,7 @@
       "provenance": {
         "historical_status": "error",
         "historical_error": "[SPW] SPW 12 rejected: unflagged fraction too low (0.373 < 0.5)"
-      },
-      "request_finished_at": "2026-11-13T19:53:30Z",
-      "request_id": 298680359
+      }
     },
     {
       "entry_id": "1313+675_20B-419.sb38674664.eb38678588.59121.42539103009",
@@ -448,8 +422,8 @@
         "C",
         "D"
       ],
-      "request_status": "request_ready",
-      "download_command": "wget -r -l 10 --reject \"index.html*\" -np -nH --cut-dirs=3 https://dl-dsoc.nrao.edu/simonpedrogonzalez/298705709/0889ab90ddffae37e6ecd66d61ba0b48/",
+      "request_status": "",
+      "download_command": "",
       "download_root": null,
       "extracted_ms": null,
       "selected_spw": null,
@@ -460,9 +434,7 @@
       "provenance": {
         "historical_status": "error",
         "historical_error": "[SPW] SPW 12 rejected: unflagged fraction too low (0.470 < 0.5)"
-      },
-      "request_finished_at": "2026-11-13T19:46:49Z",
-      "request_id": 298705709
+      }
     },
     {
       "entry_id": "0943-083_21A-386.sb39511611.eb39580570.59321.03600622685",
@@ -479,8 +451,8 @@
         "C",
         "D"
       ],
-      "request_status": "request_ready",
-      "download_command": "wget -r -l 10 --reject \"index.html*\" -np -nH --cut-dirs=3 https://dl-dsoc.nrao.edu/simonpedrogonzalez/298709117/1a7199618c0f0cf79a4e8959b681d274/",
+      "request_status": "",
+      "download_command": "",
       "download_root": null,
       "extracted_ms": null,
       "selected_spw": null,
@@ -491,10 +463,7 @@
       "provenance": {
         "historical_status": "error",
         "historical_error": "[SPW] SPW 0 rejected: unflagged fraction too low (0.438 < 0.5)"
-      },
-      "request_submitted_at": "Friday, November 13, 2026 at 12:37:34\u202fPM",
-      "request_id": 298709117,
-      "request_finished_at": "2026-11-13T20:03:34Z"
+      }
     },
     {
       "entry_id": "0854+201_21A-282.sb39997395.eb40006113.59418.744534259255",
@@ -510,8 +479,8 @@
         "B",
         "C"
       ],
-      "request_status": "request_ready",
-      "download_command": "wget -r -l 10 --reject \"index.html*\" -np -nH --cut-dirs=3 https://dl-dsoc.nrao.edu/simonpedrogonzalez/298718593/d986fac3b85b29b72d05b7a9ab617b0f/",
+      "request_status": "",
+      "download_command": "",
       "download_root": null,
       "extracted_ms": null,
       "selected_spw": null,
@@ -522,10 +491,7 @@
       "provenance": {
         "historical_status": "error",
         "historical_error": "[SPW] SPW 0 rejected: unflagged fraction too low (0.000 < 0.5)"
-      },
-      "request_submitted_at": "Friday, November 13, 2026 at 12:32:01\u202fPM",
-      "request_id": 298718593,
-      "request_finished_at": "2026-11-13T20:03:34Z"
+      }
     },
     {
       "entry_id": "0239-025_23A-059.sb43050081.eb43413821.59963.04443475694",
@@ -542,8 +508,8 @@
         "C",
         "D"
       ],
-      "request_status": "request_ready",
-      "download_command": "wget -r -l 10 --reject \"index.html*\" -np -nH --cut-dirs=3 https://dl-dsoc.nrao.edu/simonpedrogonzalez/298730967/01a83399cfcd1bc72c0a63957cb6a421/",
+      "request_status": "",
+      "download_command": "",
       "download_root": null,
       "extracted_ms": null,
       "selected_spw": null,
@@ -554,10 +520,7 @@
       "provenance": {
         "historical_status": "error",
         "historical_error": "[SPW] SPW 1 rejected: unflagged fraction too low (0.417 < 0.5)"
-      },
-      "request_submitted_at": "Friday, November 13, 2026 at 12:29:21\u202fPM",
-      "request_id": 298730967,
-      "request_finished_at": "2026-11-13T20:03:34Z"
+      }
     },
     {
       "entry_id": "2358-103_20B-406.sb38614301.eb38627579.59093.27090224537",
@@ -574,8 +537,8 @@
         "C",
         "D"
       ],
-      "request_status": "request_ready",
-      "download_command": "wget -r -l 10 --reject \"index.html*\" -np -nH --cut-dirs=3 https://dl-dsoc.nrao.edu/simonpedrogonzalez/298734199/09da03e4552a2b41d04fa9b7b74d59f5/",
+      "request_status": "",
+      "download_command": "",
       "download_root": null,
       "extracted_ms": null,
       "selected_spw": null,
@@ -586,9 +549,7 @@
       "provenance": {
         "historical_status": "error",
         "historical_error": "[SPW] SPW 29 rejected: unflagged fraction too low (0.368 < 0.5)"
-      },
-      "request_finished_at": "2026-11-13T20:03:34Z",
-      "request_id": 298734199
+      }
     },
     {
       "entry_id": "0832+185_19A-395.sb37534937.eb37565644.58817.52268164352",
@@ -605,8 +566,8 @@
         "C",
         "D"
       ],
-      "request_status": "request_ready",
-      "download_command": "wget -r -l 10 --reject \"index.html*\" -np -nH --cut-dirs=3 https://dl-dsoc.nrao.edu/simonpedrogonzalez/298738222/09f68857781c64089e08e0e2dc32c262/",
+      "request_status": "",
+      "download_command": "",
       "download_root": null,
       "extracted_ms": null,
       "selected_spw": null,
@@ -617,10 +578,7 @@
       "provenance": {
         "historical_status": "error",
         "historical_error": "[SPW] SPW 0 rejected: unflagged fraction too low (0.000 < 0.5)"
-      },
-      "request_submitted_at": "Friday, November 13, 2026 at 12:59:39\u202fPM",
-      "request_id": 298738222,
-      "request_finished_at": "2026-11-13T20:03:34Z"
+      }
     },
     {
       "entry_id": "0713+438_21A-334.sb39898070.eb40110130.59462.897265023144",
@@ -637,8 +595,8 @@
         "C",
         "D"
       ],
-      "request_status": "request_ready",
-      "download_command": "wget -r -l 10 --reject \"index.html*\" -np -nH --cut-dirs=3 https://dl-dsoc.nrao.edu/simonpedrogonzalez/298742355/62b2d349800ab568dd5a3c87a205d48e/",
+      "request_status": "",
+      "download_command": "",
       "download_root": null,
       "extracted_ms": null,
       "selected_spw": null,
@@ -649,10 +607,7 @@
       "provenance": {
         "historical_status": "error",
         "historical_error": "[SPW] SPW 0 rejected: unflagged fraction too low (0.000 < 0.5)"
-      },
-      "request_submitted_at": "Friday, November 13, 2026 at 12:28:02\u202fPM",
-      "request_id": 298742355,
-      "request_finished_at": "2026-11-13T20:03:34Z"
+      }
     },
     {
       "entry_id": "2047-026_18B-028.sb35923574.eb36138932.58501.838387337964",
@@ -667,8 +622,8 @@
         "C",
         "D"
       ],
-      "request_status": "request_ready",
-      "download_command": "wget -r -l 10 --reject \"index.html*\" -np -nH --cut-dirs=3 https://dl-dsoc.nrao.edu/simonpedrogonzalez/298747579/03845a098057ad3a462d92bdcd8693ac/",
+      "request_status": "",
+      "download_command": "",
       "download_root": null,
       "extracted_ms": null,
       "selected_spw": null,
@@ -679,10 +634,7 @@
       "provenance": {
         "historical_status": "error",
         "historical_error": "[SPW] SPW 0 rejected: unflagged fraction too low (0.000 < 0.5)"
-      },
-      "request_submitted_at": "Friday, November 13, 2026 at 12:28:29\u202fPM",
-      "request_id": 298747579,
-      "request_finished_at": "2026-11-13T20:03:34Z"
+      }
     },
     {
       "entry_id": "1538+003_20A-363.sb37597102.eb37917458.58893.38856366898",
@@ -697,8 +649,8 @@
         "C",
         "D"
       ],
-      "request_status": "request_ready",
-      "download_command": "wget -r -l 10 --reject \"index.html*\" -np -nH --cut-dirs=3 https://dl-dsoc.nrao.edu/simonpedrogonzalez/298752101/8b31d693ad6a635a3af3e83136049213/",
+      "request_status": "",
+      "download_command": "",
       "download_root": null,
       "extracted_ms": null,
       "selected_spw": null,
@@ -709,10 +661,7 @@
       "provenance": {
         "historical_status": "error",
         "historical_error": "[SPW] SPW 27 rejected: unflagged fraction too low (0.325 < 0.5)"
-      },
-      "request_submitted_at": "Friday, November 13, 2026 at 12:28:36\u202fPM",
-      "request_id": 298752101,
-      "request_finished_at": "2026-11-13T20:03:34Z"
+      }
     },
     {
       "entry_id": "1013+248_23B-010.sb44639066.eb44793969.60258.44113553241",
@@ -729,8 +678,8 @@
         "C",
         "D"
       ],
-      "request_status": "request_ready",
-      "download_command": "wget -r -l 10 --reject \"index.html*\" -np -nH --cut-dirs=3 https://dl-dsoc.nrao.edu/simonpedrogonzalez/298768156/313da17abfeabb0aaf700e562351d4a0/",
+      "request_status": "",
+      "download_command": "",
       "download_root": null,
       "extracted_ms": null,
       "selected_spw": null,
@@ -741,10 +690,7 @@
       "provenance": {
         "historical_status": "error",
         "historical_error": "[SPW] SPW 4 rejected: unflagged fraction too low (0.444 < 0.5)"
-      },
-      "request_submitted_at": "Friday, November 13, 2026 at 1:01:20\u202fPM",
-      "request_id": 298768156,
-      "request_finished_at": "2026-11-13T20:03:34Z"
+      }
     },
     {
       "entry_id": "1822-096_21A-111.sb39309310.eb39520049.59295.61026173611",
@@ -760,8 +706,8 @@
         "C",
         "D"
       ],
-      "request_status": "request_ready",
-      "download_command": "wget -r -l 10 --reject \"index.html*\" -np -nH --cut-dirs=3 https://dl-dsoc.nrao.edu/simonpedrogonzalez/298777560/ef4ffb0e0542ea7823834a03f894623a/",
+      "request_status": "",
+      "download_command": "",
       "download_root": null,
       "extracted_ms": null,
       "selected_spw": null,
@@ -772,10 +718,7 @@
       "provenance": {
         "historical_status": "error",
         "historical_error": "[SPW] SPW 6 rejected: unflagged fraction too low (0.296 < 0.5)"
-      },
-      "request_submitted_at": "Friday, November 13, 2026 at 12:28:50\u202fPM",
-      "request_id": 298777560,
-      "request_finished_at": "2026-11-13T20:08:55Z"
+      }
     },
     {
       "entry_id": "1526-138_20A-365.sb37909790.eb37932011.58899.53130584491",
@@ -790,8 +733,8 @@
         "C",
         "D"
       ],
-      "request_status": "request_ready",
-      "download_command": "wget -r -l 10 --reject \"index.html*\" -np -nH --cut-dirs=3 https://dl-dsoc.nrao.edu/simonpedrogonzalez/298791444/f5e76ee6083cfdb555ad7f3686fb4f37/",
+      "request_status": "",
+      "download_command": "",
       "download_root": null,
       "extracted_ms": null,
       "selected_spw": null,
@@ -802,10 +745,7 @@
       "provenance": {
         "historical_status": "error",
         "historical_error": "[SPW] SPW 0 rejected: unflagged fraction too low (0.000 < 0.5)"
-      },
-      "request_submitted_at": "Friday, November 13, 2026 at 12:47:13\u202fPM",
-      "request_id": 298791444,
-      "request_finished_at": "2026-11-13T20:08:55Z"
+      }
     },
     {
       "entry_id": "1057-245_17B-388.sb34154645.eb34218619.57990.749118611115",
@@ -820,8 +760,8 @@
         "B",
         "C"
       ],
-      "request_status": "request_ready",
-      "download_command": "wget -r -l 10 --reject \"index.html*\" -np -nH --cut-dirs=3 https://dl-dsoc.nrao.edu/simonpedrogonzalez/298797378/3390b2ca918696271789ea809df42db7/",
+      "request_status": "",
+      "download_command": "",
       "download_root": null,
       "extracted_ms": null,
       "selected_spw": null,
@@ -832,10 +772,7 @@
       "provenance": {
         "historical_status": "error",
         "historical_error": "[SPW] SPW 0 rejected: unflagged fraction too low (0.000 < 0.5)"
-      },
-      "request_submitted_at": "Friday, November 13, 2026 at 12:29:53\u202fPM",
-      "request_id": 298797378,
-      "request_finished_at": "2026-11-13T20:12:50Z"
+      }
     },
     {
       "entry_id": "2110-103_19A-422.sb36668888.eb36677553.58625.529400162035",
@@ -851,8 +788,8 @@
         "B",
         "C"
       ],
-      "request_status": "request_ready",
-      "download_command": "wget -r -l 10 --reject \"index.html*\" -np -nH --cut-dirs=3 https://dl-dsoc.nrao.edu/simonpedrogonzalez/298809589/9743a96a719ef186fb4dc081ef14458a/",
+      "request_status": "",
+      "download_command": "",
       "download_root": null,
       "extracted_ms": null,
       "selected_spw": null,
@@ -863,10 +800,7 @@
       "provenance": {
         "historical_status": "error",
         "historical_error": "[SPW] SPW 12 rejected: unflagged fraction too low (0.435 < 0.5)"
-      },
-      "request_submitted_at": "Friday, November 13, 2026 at 12:41:34\u202fPM",
-      "request_id": 298809589,
-      "request_finished_at": "2026-11-13T20:12:50Z"
+      }
     },
     {
       "entry_id": "1436+636_16B-318.sb32751362.eb32773290.57646.13711486111",
@@ -883,8 +817,8 @@
         "C",
         "D"
       ],
-      "request_status": "request_ready",
-      "download_command": "wget -r -l 10 --reject \"index.html*\" -np -nH --cut-dirs=3 https://dl-dsoc.nrao.edu/simonpedrogonzalez/298819107/e67b42b55a70e790e83d2b57e270a199/",
+      "request_status": "",
+      "download_command": "",
       "download_root": null,
       "extracted_ms": null,
       "selected_spw": null,
@@ -895,10 +829,7 @@
       "provenance": {
         "historical_status": "error",
         "historical_error": "[SPW] SPW 32 rejected: unflagged fraction too low (0.000 < 0.5)"
-      },
-      "request_submitted_at": "Friday, November 13, 2026 at 1:10:02\u202fPM",
-      "request_id": 298819107,
-      "request_finished_at": "2026-11-13T20:21:49Z"
+      }
     },
     {
       "entry_id": "2206-185_17A-025.sb33388792.eb33497856.57796.7248419213",
@@ -912,8 +843,8 @@
       "usable_configs": [
         "D"
       ],
-      "request_status": "request_ready",
-      "download_command": "wget -r -l 10 --reject \"index.html*\" -np -nH --cut-dirs=3 https://dl-dsoc.nrao.edu/simonpedrogonzalez/298829426/1dc4085d00f0b3839f6d8bbb0b0c576f/",
+      "request_status": "",
+      "download_command": "",
       "download_root": null,
       "extracted_ms": null,
       "selected_spw": null,
@@ -924,10 +855,7 @@
       "provenance": {
         "historical_status": "error",
         "historical_error": "[SPW] SPW 11 rejected: unflagged fraction too low (0.477 < 0.5)"
-      },
-      "request_submitted_at": "Friday, November 13, 2026 at 1:06:51\u202fPM",
-      "request_id": 298829426,
-      "request_finished_at": "2026-11-13T20:21:49Z"
+      }
     },
     {
       "entry_id": "1156+314_23B-079.sb44690973.eb44797274.60260.84528259259",
@@ -942,8 +870,8 @@
         "C",
         "D"
       ],
-      "request_status": "request_ready",
-      "download_command": "wget -r -l 10 --reject \"index.html*\" -np -nH --cut-dirs=3 https://dl-dsoc.nrao.edu/simonpedrogonzalez/298833283/09874c34f9dc2af17cabd37de719b4d9/",
+      "request_status": "",
+      "download_command": "",
       "download_root": null,
       "extracted_ms": null,
       "selected_spw": null,
@@ -954,10 +882,7 @@
       "provenance": {
         "historical_status": "error",
         "historical_error": "[SPW] SPW 0 rejected: unflagged fraction too low (0.174 < 0.5)"
-      },
-      "request_submitted_at": "Friday, November 13, 2026 at 12:38:25\u202fPM",
-      "request_id": 298833283,
-      "request_finished_at": "2026-11-13T20:56:48Z"
+      }
     },
     {
       "entry_id": "1130-148_18B-373.sb35864264.eb35923810.58443.637368275464",
@@ -974,8 +899,8 @@
         "C",
         "D"
       ],
-      "request_status": "request_ready",
-      "download_command": "wget -r -l 10 --reject \"index.html*\" -np -nH --cut-dirs=3 https://dl-dsoc.nrao.edu/simonpedrogonzalez/298841392/18fae714bb231204f3ce17e1a23e56f7/",
+      "request_status": "",
+      "download_command": "",
       "download_root": null,
       "extracted_ms": null,
       "selected_spw": null,
@@ -986,10 +911,7 @@
       "provenance": {
         "historical_status": "error",
         "historical_error": "[SPW] SPW 36 rejected: unflagged fraction too low (0.478 < 0.5)"
-      },
-      "request_submitted_at": "Friday, November 13, 2026 at 12:57:30\u202fPM",
-      "request_id": 298841392,
-      "request_finished_at": "2026-11-13T20:56:48Z"
+      }
     },
     {
       "entry_id": "1419+064_23B-079.sb44747441.eb44774577.60255.897367881946",
@@ -1004,8 +926,8 @@
         "C",
         "D"
       ],
-      "request_status": "request_ready",
-      "download_command": "wget -r -l 10 --reject \"index.html*\" -np -nH --cut-dirs=3 https://dl-dsoc.nrao.edu/simonpedrogonzalez/298845346/76a9eb85c7c79ece2c61fb0005fea338/",
+      "request_status": "",
+      "download_command": "",
       "download_root": null,
       "extracted_ms": null,
       "selected_spw": null,
@@ -1016,10 +938,7 @@
       "provenance": {
         "historical_status": "error",
         "historical_error": "[SPW] SPW 0 rejected: unflagged fraction too low (0.283 < 0.5)"
-      },
-      "request_submitted_at": "Friday, November 13, 2026 at 12:45:29\u202fPM",
-      "request_id": 298845346,
-      "request_finished_at": "2026-11-13T20:56:48Z"
+      }
     },
     {
       "entry_id": "1956-076_23B-079.sb44661345.eb44756911.60247.01668302083",
@@ -1033,8 +952,8 @@
       "usable_configs": [
         "D"
       ],
-      "request_status": "request_ready",
-      "download_command": "wget -r -l 10 --reject \"index.html*\" -np -nH --cut-dirs=3 https://dl-dsoc.nrao.edu/simonpedrogonzalez/298858964/1cd3af15041ff3f59720589b4ebfb400/",
+      "request_status": "",
+      "download_command": "",
       "download_root": null,
       "extracted_ms": null,
       "selected_spw": null,
@@ -1045,10 +964,7 @@
       "provenance": {
         "historical_status": "error",
         "historical_error": "[SPW] SPW 3 rejected: unflagged fraction too low (0.175 < 0.5)"
-      },
-      "request_submitted_at": "Friday, November 13, 2026 at 12:34:26\u202fPM",
-      "request_id": 298858964,
-      "request_finished_at": "2026-11-13T20:56:48Z"
+      }
     },
     {
       "entry_id": "2350+646_23B-079.sb44649808.eb44756893.60246.03351306713",
@@ -1063,8 +979,8 @@
         "C",
         "D"
       ],
-      "request_status": "request_ready",
-      "download_command": "wget -r -l 10 --reject \"index.html*\" -np -nH --cut-dirs=3 https://dl-dsoc.nrao.edu/simonpedrogonzalez/298863119/7db1e0074092d686c350736710d48b83/",
+      "request_status": "",
+      "download_command": "",
       "download_root": null,
       "extracted_ms": null,
       "selected_spw": null,
@@ -1075,10 +991,7 @@
       "provenance": {
         "historical_status": "error",
         "historical_error": "[SPW] SPW 7 rejected: unflagged fraction too low (0.353 < 0.5)"
-      },
-      "request_submitted_at": "Friday, November 13, 2026 at 1:00:11\u202fPM",
-      "request_id": 298863119,
-      "request_finished_at": "2026-11-13T20:56:48Z"
+      }
     },
     {
       "entry_id": "2134-018_24B-301.sb46881603.eb47342705.60647.98770333333",
@@ -1093,8 +1006,8 @@
         "A",
         "B"
       ],
-      "request_status": "request_ready",
-      "download_command": "wget -r -l 10 --reject \"index.html*\" -np -nH --cut-dirs=3 https://dl-dsoc.nrao.edu/simonpedrogonzalez/298877646/89a4e93d6bbc07454dfc1da2115c516f/",
+      "request_status": "",
+      "download_command": "",
       "download_root": null,
       "extracted_ms": null,
       "selected_spw": null,
@@ -1105,10 +1018,7 @@
       "provenance": {
         "historical_status": "error",
         "historical_error": "[SPW] SPW 0 rejected: unflagged fraction too low (0.000 < 0.5)"
-      },
-      "request_submitted_at": "Friday, November 13, 2026 at 12:51:39\u202fPM",
-      "request_id": 298877646,
-      "request_finished_at": "2026-11-13T20:56:48Z"
+      }
     },
     {
       "entry_id": "1740+521_20A-182.sb38309845.eb38565672.59071.99120952546",
@@ -1125,8 +1035,8 @@
         "C",
         "D"
       ],
-      "request_status": "request_ready",
-      "download_command": "wget -r -l 10 --reject \"index.html*\" -np -nH --cut-dirs=3 https://dl-dsoc.nrao.edu/simonpedrogonzalez/298895701/64334ad94c8ffadd14f2656ffbc2e824/",
+      "request_status": "",
+      "download_command": "",
       "download_root": null,
       "extracted_ms": null,
       "selected_spw": null,
@@ -1137,10 +1047,7 @@
       "provenance": {
         "historical_status": "error",
         "historical_error": "[SPW] SPW 6 rejected: unflagged fraction too low (0.394 < 0.5)"
-      },
-      "request_submitted_at": "Friday, November 13, 2026 at 12:53:22\u202fPM",
-      "request_id": 298895701,
-      "request_finished_at": "2026-11-13T20:56:48Z"
+      }
     },
     {
       "entry_id": "1112-219_19A-380.sb37144062.eb37369838.58771.75039190972",
@@ -1155,8 +1062,8 @@
         "A",
         "B"
       ],
-      "request_status": "request_ready",
-      "download_command": "wget -r -l 10 --reject \"index.html*\" -np -nH --cut-dirs=3 https://dl-dsoc.nrao.edu/simonpedrogonzalez/298907801/5c71333009e203d371fb40ea06d391f3/",
+      "request_status": "",
+      "download_command": "",
       "download_root": null,
       "extracted_ms": null,
       "selected_spw": null,
@@ -1167,10 +1074,7 @@
       "provenance": {
         "historical_status": "error",
         "historical_error": "[SPW] SPW 6 rejected: unflagged fraction too low (0.442 < 0.5)"
-      },
-      "request_submitted_at": "Friday, November 13, 2026 at 1:01:39\u202fPM",
-      "request_id": 298907801,
-      "request_finished_at": "2026-11-13T21:16:49Z"
+      }
     },
     {
       "entry_id": "0119+321_24A-478.sb46137593.eb46351813.60540.28640730324",
@@ -1185,8 +1089,8 @@
         "A",
         "B"
       ],
-      "request_status": "request_ready",
-      "download_command": "wget -r -l 10 --reject \"index.html*\" -np -nH --cut-dirs=3 https://dl-dsoc.nrao.edu/simonpedrogonzalez/298911877/b20ad2b0b8142c8a4a39761a367fb98f/",
+      "request_status": "",
+      "download_command": "",
       "download_root": null,
       "extracted_ms": null,
       "selected_spw": null,
@@ -1197,10 +1101,7 @@
       "provenance": {
         "historical_status": "error",
         "historical_error": "[SPW] SPW 0 rejected: unflagged fraction too low (0.000 < 0.5)"
-      },
-      "request_submitted_at": "Friday, November 13, 2026 at 12:42:53\u202fPM",
-      "request_id": 298911877,
-      "request_finished_at": "2026-11-13T21:16:49Z"
+      }
     },
     {
       "entry_id": "1753+288_22A-314.sb41472246.eb41745690.59667.72629252315",
@@ -1215,8 +1116,8 @@
         "A",
         "B"
       ],
-      "request_status": "request_ready",
-      "download_command": "wget -r -l 10 --reject \"index.html*\" -np -nH --cut-dirs=3 https://dl-dsoc.nrao.edu/simonpedrogonzalez/298915939/e229f144db946a7df7f0fb83b89ae119/",
+      "request_status": "",
+      "download_command": "",
       "download_root": null,
       "extracted_ms": null,
       "selected_spw": null,
@@ -1227,10 +1128,7 @@
       "provenance": {
         "historical_status": "error",
         "historical_error": "[SPW] SPW 0 rejected: unflagged fraction too low (0.000 < 0.5)"
-      },
-      "request_submitted_at": "Friday, November 13, 2026 at 12:40:24\u202fPM",
-      "request_id": 298915939,
-      "request_finished_at": "2026-11-13T21:16:49Z"
+      }
     },
     {
       "entry_id": "1258-223_17B-425.sb35376461.eb35378532.58239.269184363424",
@@ -1245,8 +1143,8 @@
         "A",
         "B"
       ],
-      "request_status": "request_ready",
-      "download_command": "wget -r -l 10 --reject \"index.html*\" -np -nH --cut-dirs=3 https://dl-dsoc.nrao.edu/simonpedrogonzalez/298921624/ff94c5d610dd977351bda8c0d918efba/",
+      "request_status": "",
+      "download_command": "",
       "download_root": null,
       "extracted_ms": null,
       "selected_spw": null,
@@ -1257,10 +1155,7 @@
       "provenance": {
         "historical_status": "error",
         "historical_error": "[SPW] SPW 0 rejected: unflagged fraction too low (0.000 < 0.5)"
-      },
-      "request_submitted_at": "Friday, November 13, 2026 at 1:10:53\u202fPM",
-      "request_id": 298921624,
-      "request_finished_at": "2026-11-13T21:16:49Z"
+      }
     },
     {
       "entry_id": "0949+662_21A-315.sb39406850.eb39523787.59297.08140472222",
@@ -1274,8 +1169,8 @@
       "usable_configs": [
         "D"
       ],
-      "request_status": "request_ready",
-      "download_command": "wget -r -l 10 --reject \"index.html*\" -np -nH --cut-dirs=3 https://dl-dsoc.nrao.edu/simonpedrogonzalez/298933531/7e5c565cde093710c3513452f2954b2e/",
+      "request_status": "",
+      "download_command": "",
       "download_root": null,
       "extracted_ms": null,
       "selected_spw": null,
@@ -1286,10 +1181,7 @@
       "provenance": {
         "historical_status": "error",
         "historical_error": "[SPW] SPW 0 rejected: unflagged fraction too low (0.000 < 0.5)"
-      },
-      "request_submitted_at": "Friday, November 13, 2026 at 1:04:36\u202fPM",
-      "request_id": 298933531,
-      "request_finished_at": "2026-11-13T21:24:24Z"
+      }
     },
     {
       "entry_id": "1409-269_20A-492.sb38163369.eb38220937.58996.18955887732",
@@ -1306,8 +1198,8 @@
         "C",
         "D"
       ],
-      "request_status": "request_ready",
-      "download_command": "wget -r -l 10 --reject \"index.html*\" -np -nH --cut-dirs=3 https://dl-dsoc.nrao.edu/simonpedrogonzalez/298938542/33fd1a1221bf0177f7855c6f07453ddb/",
+      "request_status": "",
+      "download_command": "",
       "download_root": null,
       "extracted_ms": null,
       "selected_spw": null,
@@ -1318,10 +1210,7 @@
       "provenance": {
         "historical_status": "error",
         "historical_error": "[SPW] SPW 0 rejected: unflagged fraction too low (0.000 < 0.5)"
-      },
-      "request_submitted_at": "Friday, November 13, 2026 at 12:55:52\u202fPM",
-      "request_id": 298938542,
-      "request_finished_at": "2026-11-13T21:47:35Z"
+      }
     },
     {
       "entry_id": "2346+095_SA101269.sb45189188.eb45299195.60381.65584369213",
@@ -1336,8 +1225,8 @@
         "C",
         "D"
       ],
-      "request_status": "request_ready",
-      "download_command": "wget -r -l 10 --reject \"index.html*\" -np -nH --cut-dirs=3 https://dl-dsoc.nrao.edu/simonpedrogonzalez/298947356/3926e9e532813ec97e9aa69e863111f1/",
+      "request_status": "",
+      "download_command": "",
       "download_root": null,
       "extracted_ms": null,
       "selected_spw": null,
@@ -1348,10 +1237,7 @@
       "provenance": {
         "historical_status": "error",
         "historical_error": "[SPW] SPW 0 rejected: unflagged fraction too low (0.000 < 0.5)"
-      },
-      "request_submitted_at": "Friday, November 13, 2026 at 12:48:08\u202fPM",
-      "request_id": 298947356,
-      "request_finished_at": "2026-11-13T21:47:35Z"
+      }
     },
     {
       "entry_id": "2101-295_17B-384.sb34139532.eb34155785.57985.22066895833",
@@ -1368,8 +1254,8 @@
         "C",
         "D"
       ],
-      "request_status": "request_ready",
-      "download_command": "wget -r -l 10 --reject \"index.html*\" -np -nH --cut-dirs=3 https://dl-dsoc.nrao.edu/simonpedrogonzalez/298955730/6501a7526b350ad9ad42fbe1f35d0773/",
+      "request_status": "",
+      "download_command": "",
       "download_root": null,
       "extracted_ms": null,
       "selected_spw": null,
@@ -1380,10 +1266,7 @@
       "provenance": {
         "historical_status": "error",
         "historical_error": "[SPW] SPW 0 rejected: unflagged fraction too low (0.000 < 0.5)"
-      },
-      "request_submitted_at": "Friday, November 13, 2026 at 1:09:01\u202fPM",
-      "request_id": 298955730,
-      "request_finished_at": "2026-11-13T21:52:07Z"
+      }
     }
   ]
 }
